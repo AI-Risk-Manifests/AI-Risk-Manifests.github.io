@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AI Governance Needs ISO-like Interoperability Protocols, Not Just Laws</title>
+<meta name="description" content="Position paper (ICML 2026): AI governance needs ISO-like interoperability protocols, not laws alone. Proposes machine-readable AI risk manifests (AI nutrition labels) for cross-jurisdictional compliance." />
+
+    <meta name="author" content="Computational Intelligence and Operations Laboratory (CIOL), Hanyang University, and collaborators">
+    <meta property="og:image" content="images/overview_fig.svg">
+    <link rel="shortcut icon" href="images/logo.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- HEADER -->
+    <header>
+      <div class="brand">
+        <div class="logo logo--plain">
+          <img src="images/logo.svg" alt="AI Risk Manifest logo" />
+        </div>
+        <div>
+          <h1>AI Risk Manifests</h1>
+          <div class="subtitle">ISO-like interoperability protocols for AI governance</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main" style="position: relative;">
+  <ul style="list-style: none; margin: 0; padding: 0; display: flex; gap: 12px; align-items: center;">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#proposal">Proposal</a></li>
+    <li><a href="#schema">Schema</a></li>
+    <li><a href="#recommendations">Actions</a></li>
+    <li><a href="#cite">Cite</a></li>
+
+    <!-- Dropdown menu -->
+    <li style="position: relative;">
+      <a href="#" style="cursor: pointer;">More Papers ▼</a>
+      <ul style="display: none; position: absolute; top: 100%; left: 0; background: #040e16; color: #fff; padding: 8px 0; margin: 0; list-style: none; border-radius: 6px; min-width: 250px;">
+        <li style="padding: 4px 16px;"><a href="https://azminewasi.github.io/research/paper/arbex/" style="color: #fff; text-decoration: none;">ARBEx/GReFEL</a></li>
+        <li style="padding: 4px 16px;"><a href="https://ciol-researchlab.github.io/works/BengaliMoralBench" style="color: #fff; text-decoration: none;">BengaliMoralBench</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+<script>
+  // Simple hover dropdown
+  const dropdown = document.querySelector('nav li[style*="position: relative;"]');
+  const menu = dropdown.querySelector('ul');
+
+  dropdown.addEventListener('mouseenter', () => menu.style.display = 'block');
+  dropdown.addEventListener('mouseleave', () => menu.style.display = 'none');
+</script>
+    </header>
+
+    <!-- HERO -->
+    <main class="hero" id="overview">
+      <div class="hero-grid-single">
+        <div>
+          <div class="pill">ICML 2026 · 🏆 Spotlight</div>
+          <div class="pill">Position Paper Track</div>
+          <div class="pill">AI Risk Manifests</div>
+          <div class="pill">Machine-readable nutrition labels</div>
+
+          <h2 style="margin-top:14px; font-size: 36px;">AI Governance Needs ISO-like Interoperability Protocols, Not Just Laws</h2>
+          <p class="meta" style="margin-top:10px;font-size:15px; font-weight: bold; width: 80%; color: rgb(191, 214, 245);">
+            Azmine Toushik Wasi, Mst Rafia Islam, Mahfuz Ahmed Anik, Taki Hasan Rafi, Md Manjurul Ahsan, Dong-Kyu Chae
+          </p>
+          <p style="margin-top:-2px;font-size:13px;font-weight: normal; width: 70%; color: rgb(146, 173, 211);">
+            Computational Intelligence and Operations Laboratory (CIOL) &bull;
+            Shahjalal University of Science and Technology (SUST) &bull;
+            Independent University, Bangladesh (IUB) &bull;
+            Hanyang University &bull;
+            University of Oklahoma
+          </p>
+
+          <p style="margin-top:-2px;font-size:13px;font-weight: normal; width: 70%; color: rgb(146, 173, 211);">
+           Correspondence: <b>dongkyu@hanyang.ac.kr</b>
+          </p>
+          <p style="margin-top:-2px;font-size:13px;font-weight: normal; width: 70%; color: rgb(146, 173, 211);">
+           Accepted to the <b>Forty-Third International Conference on Machine Learning (ICML 2026)</b>, Seoul, South Korea
+          </p>
+          <p style="margin-top:12px;" >
+            <!-- <a class="download-btn" href="paper.pdf">📄 Paper (PDF)</a> -->
+            <a class="download-btn" href="https://openreview.net/forum?id=TE3ceHd4YU">📄 OpenReview</a>
+            <!-- <a class="download-btn" href="#">📄 arXiv</a>
+            <a class="download-btn" href="#">PMLR</a>
+            <a class="download-btn" href="#">GitHub</a> -->
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Boxed overview figure -->
+    <div class="figure" style="margin-top:14px">
+      <p class="lead" style="text-align: left; margin-bottom: 16px; color: rgb(221, 221, 221);">
+        As AI systems integrate into critical global infrastructure, governance has fragmented into jurisdiction-specific laws and voluntary frameworks. We argue that AI governance must be built not on laws alone, but on <strong>ISO-like interoperability protocols</strong> that enable standardized, machine-readable risk communication across borders. We propose <strong>AI risk manifests</strong> (AI nutrition labels): modular, versioned artifacts that encode comparable metrics for bias, energy use, and data provenance, letting a system carry an interoperable compliance credential across jurisdictions.
+      </p>
+      <img class="resp" data-zoomable="true" src="images/overview_fig.svg" alt="Overview: fragmented regimes feeding a shared machine-readable AI risk manifest layer that yields interoperable conformance" tabindex="0" role="button" aria-label="Open overview figure" />
+    </div>
+
+    <!-- PROBLEM -->
+    <section id="problem">
+      <h2>The Standardization Vacuum</h2>
+      <p class="meta">Similar architectures, data, and risk pathways are governed by sharply divergent regulatory philosophies. Without a shared technical language, the same system can be classified high-risk in one jurisdiction and low-risk in another, producing compliance uncertainty, duplicated assessments, and barriers to cross-border deployment. The result is structural fragmentation that acts as a non-tariff barrier, disproportionately burdening SMEs while favoring large incumbents.</p>
+
+      <div class="table-wrap" style="margin-top:14px">
+        <table>
+          <thead>
+            <tr>
+              <th>Jurisdiction</th>
+              <th>Regulatory approach</th>
+              <th>Risk / compliance focus</th>
+              <th>What a manifest would standardize</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>European Union</strong></td>
+              <td>Binding, risk-based regulation (EU AI Act)</td>
+              <td>Tiered risk classification; conformity assessment; post-market monitoring</td>
+              <td>Risk classification, intended use, audit artifacts, monitoring metrics</td>
+            </tr>
+            <tr>
+              <td><strong>China</strong></td>
+              <td>Algorithm registration and security governance</td>
+              <td>Algorithm filing; data security; public opinion and social risk</td>
+              <td>System id, deployment context, jurisdictional registry refs, security controls</td>
+            </tr>
+            <tr>
+              <td><strong>United States</strong></td>
+              <td>Sectoral, voluntary, lifecycle-oriented guidance</td>
+              <td>Risk management practices across development and deployment</td>
+              <td>Risk management profile, evaluation metrics, governance controls</td>
+            </tr>
+            <tr>
+              <td><strong>ASEAN</strong></td>
+              <td>Non-binding regional guidance</td>
+              <td>Harmonization, innovation enablement, trust-building</td>
+              <td>Baseline risk summary, transparency fields, versioned schema</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="meta" style="margin-top:10px">These regimes reflect shared governance objectives but incompatible operational implementations. Fragmentation is not merely legal: there is no shared schema through which risk information can be consistently expressed and interpreted.</p>
+    </section>
+
+    <!-- POSITION -->
+    <section id="position">
+      <h2>Our Position</h2>
+      <div class="columns" style="margin-top:6px">
+        <div>
+          <p class="meta">
+            Laws are indispensable for setting normative thresholds and enforcement authority, but they are insufficient to ensure consistent operationalization across heterogeneous AI systems and jurisdictions. We do not propose replacing existing regulatory regimes. We argue for a complementary technical layer that enables shared, machine-readable representations of AI risk.
+          </p>
+          <p class="meta">
+            In short: <strong>laws define what constitutes acceptable AI behavior; technical standards specify how compliance is demonstrated in practice.</strong> This approach supports domain-specific variation while preserving stable interoperability primitives.
+          </p>
+        </div>
+        <aside class="figure" style="display:flex;flex-direction:column;justify-content:center;gap:10px">
+          <div style="padding:14px;border-radius:10px;background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.25)">
+            <div style="color:#3b82f6;font-weight:700;font-size:12px;letter-spacing:1px">THE WHAT</div>
+            <div style="color:#e6eef8;font-size:14px;margin-top:4px">Laws &mdash; risk thresholds, accountability, enforcement.</div>
+          </div>
+          <div style="padding:14px;border-radius:10px;background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.3)">
+            <div style="color:#a78bfa;font-weight:700;font-size:12px;letter-spacing:1px">THE HOW</div>
+            <div style="color:#e6eef8;font-size:14px;margin-top:4px">Standards &mdash; machine-readable, auditable risk evidence.</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PRECEDENT -->
+    <section id="precedent">
+      <h2>Precedent: GDPR Succeeded Through Standardized Implementation</h2>
+      <p class="meta">GDPR reshaped global data protection not from legal authority alone, but through reinforcement by interoperable technical standards. ISO 27001 supplied an Information Security Management System for structuring risk assessment and controls, while Privacy by Design embedded safeguards into system architectures. Together they turned an abstract legal mandate into concrete, auditable, repeatable practice.</p>
+
+      <div class="table-wrap" style="margin-top:14px">
+        <table>
+          <thead>
+            <tr>
+              <th>GDPR requirement / principle</th>
+              <th>Corresponding ISO 27001 / Privacy by Design principle</th>
+              <th>Operational implication / benefit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Data Protection by Design &amp; Default</td><td>Proactive not reactive; end-to-end security</td><td>Privacy embedded from initial design; continuous protection across the data lifecycle</td></tr>
+            <tr><td>Data Minimization</td><td>A.14 system acquisition / development / maintenance</td><td>Reduced data exposure; processing only necessary personal data</td></tr>
+            <tr><td>Lawfulness, Fairness, Transparency</td><td>A.5 information security policies; clear documentation</td><td>Clear data-handling processes; increased visibility and trust</td></tr>
+            <tr><td>Accountability</td><td>Systematic risk assessment; defined roles &amp; responsibilities</td><td>Documented procedures; clear ownership for data protection</td></tr>
+            <tr><td>Security of Processing</td><td>A.9 access control; data encryption; incident response</td><td>Robust technical and organizational safeguards; effective incident management</td></tr>
+            <tr><td>Data Subject Rights</td><td>Operational procedures for data subject rights</td><td>Streamlined processes for fulfilling individual privacy requests</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:12px;padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);">
+        <h4 style="margin-top:0">Caveat: the analogy is instructive, not equivalent</h4>
+        <p class="meta">ISO 27001 governs organizational <em>process</em>; AI manifests must govern product <em>outputs</em> &mdash; how a deployed model behaves. AI behavior is stochastic and emergent: the same model may produce different outputs under distributional shift or novel prompts not covered at certification time. GDPR-style mechanisms are therefore necessary but insufficient without complementary, evolvable technical standards.</p>
+      </div>
+    </section>
+
+    <!-- PROPOSAL -->
+    <section id="proposal">
+      <h2>The Proposal: Machine-Readable AI Risk Manifests</h2>
+      <p class="meta">We reframe the AI nutrition label from a descriptive summary into a structured, machine-readable <strong>AI risk manifest</strong> &mdash; analogous to a software bill of materials &mdash; that can be parsed, validated, and compared programmatically. It integrates into MLOps pipelines, procurement systems, and regulatory workflows while preserving the communicative clarity of the nutrition-label metaphor.</p>
+
+      <h3 style="margin-top:16px">Minimum viable baseline: three dimensions in a shared vocabulary</h3>
+      <div class="columns" style="grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:10px">
+        <div style="padding:16px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05)">
+          <div style="color:#3b82f6;font-weight:700;font-size:12px;letter-spacing:1px">01 &mdash; FAIRNESS</div>
+          <h4 style="margin:6px 0">Bias</h4>
+          <p class="meta">Report at least one global fairness metric and one subgroup metric (e.g., Equalized Odds, Disparate Impact) via a standardized schema. Document metric selection, proxy use, and known limitations.</p>
+          <div class="pill">must report</div><div class="pill">should stratify by group</div>
+        </div>
+        <div style="padding:16px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05)">
+          <div style="color:#3b82f6;font-weight:700;font-size:12px;letter-spacing:1px">02 &mdash; SUSTAINABILITY</div>
+          <h4 style="margin:6px 0">Energy</h4>
+          <p class="meta">Report inference-time energy under a standardized setting (task, hardware, protocol). Disclose full measurement context to normalize across hardware families. Distilled models link a <code>teacher_model_ref</code>.</p>
+          <div class="pill">must disclose hw context</div>
+        </div>
+        <div style="padding:16px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05)">
+          <div style="color:#3b82f6;font-weight:700;font-size:12px;letter-spacing:1px">03 &mdash; LINEAGE</div>
+          <h4 style="margin:6px 0">Data provenance</h4>
+          <p class="meta">Provide a dataset lineage summary: sources, geographic scope, licensing constraints. Support W3C PROV / ISO provenance, with optional poisoning-detection and integrity-check fields.</p>
+          <div class="pill">must hash dataset artifacts</div>
+        </div>
+      </div>
+      <p class="meta" style="margin-top:12px">These metrics do not harmonize legal thresholds. They establish a shared technical substrate so jurisdiction-specific obligations can be interpreted through one common interoperability layer.</p>
+    </section>
+
+    <!-- SCHEMA -->
+    <section id="schema">
+      <h2>A Proposed ISO-like Schema</h2>
+      <p class="meta">The manifest standardizes core governance fields &mdash; model identification, purpose and deployment context, data provenance, performance and limitations, fairness, energy, security, transparency, and an explicit <strong>regulatory alignment</strong> crosswalk &mdash; while remaining modular and extensible. A single manifest functions as a reusable compliance artifact across jurisdictions; regulators apply their own enforcement logic to a common technical substrate.</p>
+
+      <h3 style="margin-top:14px">Illustrative AI nutrition label (short-form, JSON)</h3>
+      <pre style="background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;color:var(--white);font-size:12.5px">
+{
+  "model_id": "RawModel-1",
+  "purpose": "Healthcare triage decision support",
+  "data_provenance": {
+    "source": "clinical notes",
+    "region": "EU hospitals"
+  },
+  "bias_metrics": {
+    "equalized_odds_score": 0.92,
+    "disparate_impact_ratio": 0.87
+  },
+  "energy_use": {
+    "training_co2_tons": 75,
+    "inference_kwh_per_1k": 0.05
+  },
+  "limitations": [
+    "not validated for pediatric patients"
+  ],
+  "regulatory_alignment": {
+    "eu_ai_act_risk_tier": "high_risk",
+    "nist_ai_rmf_function": "MANAGE"
+  }
+}</pre>
+      <p class="meta">A full protocol-level worked example &mdash; JSON and YAML representations, cryptographic attestation hooks, and a regulatory crosswalk &mdash; is provided in the paper appendix.</p>
+
+      <h3 style="margin-top:16px">Regulatory crosswalk: manifest fields to obligations</h3>
+      <div class="table-wrap" style="margin-top:10px">
+        <table>
+          <thead>
+            <tr>
+              <th>Manifest field</th>
+              <th>EU AI Act-style obligation (concept)</th>
+              <th>NIST AI RMF</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>system.*</code></td><td>System identification, versioning, traceability for technical documentation and auditability</td><td>GOVERN</td></tr>
+            <tr><td><code>intended_use.*</code></td><td>Defined purpose, user context, and prohibited uses (scope control; misuse prevention)</td><td>MAP</td></tr>
+            <tr><td><code>risk_classification.*</code></td><td>Risk tiering and regime applicability (high-risk triggers, conformity expectations)</td><td>GOVERN / MAP</td></tr>
+            <tr><td><code>data_provenance.*</code></td><td>Data governance: origin, licensing, representativeness gaps relevant to bias and legality</td><td>MAP / MEASURE</td></tr>
+            <tr><td><code>evaluation.*</code></td><td>Evidence of performance and robustness testing under declared conditions</td><td>MEASURE</td></tr>
+            <tr><td><code>fairness.*</code></td><td>Bias monitoring and non-discrimination reporting (disaggregated metrics + mitigation)</td><td>MEASURE / MANAGE</td></tr>
+            <tr><td><code>privacy_security.*</code></td><td>Security/privacy controls, retention, and abuse monitoring consistent with risk controls</td><td>GOVERN / MANAGE</td></tr>
+            <tr><td><code>monitoring.*</code></td><td>Post-market monitoring: drift, incidents, corrective actions, defined fallback behavior</td><td>MANAGE</td></tr>
+            <tr class="section"><td><code>conformity.*</code>, <code>attestations.*</code></td><td>Conformity hooks: audit artifact hashes, third-party reports, signed attestations</td><td>GOVERN / MANAGE</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:14px;padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);">
+        <h4 style="margin-top:0">Verifiability: integrity vs. truthfulness</h4>
+        <p class="meta">Cryptographic attestations (signed hashes) guarantee <strong>integrity</strong> &mdash; values were not altered after signing &mdash; but not <strong>truthfulness</strong>, that the underlying evaluation was representative. The manifest is a minimum verifiable baseline, not a truth oracle. Key fields (data provenance, evaluation, attestation) are designed to be cross-verified by independent auditors who can re-run evaluations against the same hashed dataset artifacts. This shifts governance from narrative transparency to evidence-backed, machine-checkable assurance, and raises the cost of misrepresentation against Goodhart-style gaming.</p>
+      </div>
+    </section>
+
+    <!-- ALTERNATIVE VIEWS -->
+    <section id="alternatives">
+      <h2>Answering the Alternative Views</h2>
+      <div class="columns" style="grid-template-columns:1fr 1fr;gap:16px;margin-top:6px">
+        <div style="padding:16px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05)">
+          <div style="color:#94a3b8;font-weight:700;font-size:12px;letter-spacing:1px">Alternative View 1</div>
+          <h4 style="margin:6px 0">Standards lag behind innovation</h4>
+          <p class="meta">Critics argue formal standards cannot keep pace with rapid model evolution and risk locking in suboptimal designs.</p>
+          <div style="color:#3b82f6;font-weight:700;font-size:12px;letter-spacing:1px;margin-top:8px">OUR REPLY</div>
+          <p class="meta">This assumes the absence of standards preserves agility. It overlooks the coordination costs that fragmented requirements already impose at scale, forcing developers to re-adapt the same system per jurisdiction. Modular, versioned standards evolve in parallel with technology.</p>
+        </div>
+        <div style="padding:16px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05)">
+          <div style="color:#94a3b8;font-weight:700;font-size:12px;letter-spacing:1px">Alternative View 2</div>
+          <h4 style="margin:6px 0">Standards entrench incumbents</h4>
+          <p class="meta">Compliance with formal schemas and audits may favor large firms and raise barriers for SMEs and new entrants.</p>
+          <div style="color:#3b82f6;font-weight:700;font-size:12px;letter-spacing:1px;margin-top:8px">OUR REPLY</div>
+          <p class="meta">Uncoordinated fragmentation already costs small actors more, forcing them to navigate multiple incompatible regimes. Outcome-oriented standards specify what must be demonstrated, not how &mdash; acting as enabling infrastructure, not gatekeeping. A single reusable artifact replaces many bespoke requirements.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECOMMENDATIONS -->
+    <section id="recommendations">
+      <h2>Recommendations and Call to Action</h2>
+      <div class="meta">
+        <ul>
+          <li style="padding-top:4px;padding-bottom:4px"><strong>R1 &mdash; Establish a shared technical baseline.</strong> Standards bodies should prioritize a minimal, machine-readable baseline for AI risk manifests reusable across regimes, anchored in existing institutions (ISO, IEC) to avoid governance duplication while enabling jurisdiction-specific enforcement.</li>
+          <li style="padding-top:4px;padding-bottom:4px"><strong>R2 &mdash; Tie standards to incentives, not only mandates.</strong> Governments, funders, and large procurers should reward adherence through procurement criteria and certification pathways. Incentive-based adoption accelerates uptake while preserving flexibility and lowering entry barriers for smaller actors.</li>
+          <li style="padding-top:4px;padding-bottom:4px"><strong>R3 &mdash; Invest in inclusive, multi-stakeholder stewardship.</strong> Governance must include transparency, balanced participation, and capacity building, particularly for low-resource contexts, with sustained roles for academia, civil society, and open-source communities.</li>
+          <li style="padding-top:4px;padding-bottom:4px"><strong>R4 &mdash; Fund and formalize the science of AI evaluation.</strong> The manifest's utility depends on scientifically valid, reproducible metrics. Invest in robust fairness benchmarks, hardware-agnostic energy protocols, and rigorous automated red-teaming so the manifest enables accountability rather than compliance theater.</li>
+        </ul>
+      </div>
+
+      <h3 style="margin-top:16px">Overcoming the cold-start problem</h3>
+      <p class="meta">Full global consensus is neither required nor expected. Partial convergence around a minimal interoperable schema is sufficient for procurement, auditing, and compliance workflows. Diffusion proceeds through market access and transaction-cost reduction rather than treaty negotiation.</p>
+      <div class="figure" style="margin-top:12px">
+        <img class="resp" data-zoomable="true" src="images/coldstart.svg" alt="Six-stage cold-start adoption pathway from public-sector procurement through ISO/IEC formalization and iterative extension" tabindex="0" role="button" aria-label="Open cold-start pathway figure" />
+      </div>
+    </section>
+
+    <!-- CITE -->
+    <section id="cite">
+      <h2>Citation</h2>
+      <p class="meta">Please cite the paper as below:</p>
+      <pre style="background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;color:var(--white)">
+@inproceedings{
+wasi2026aigovernance,
+title={Position: {AI} Governance Needs {ISO}-like Interoperability Protocols, Not Just Laws},
+author={Azmine Toushik Wasi and Mst Rafia Islam and Mahfuz Ahmed Anik and Taki Hasan Rafi and Md Manjurul Ahsan and Dong-Kyu Chae},
+booktitle={Forty-third International Conference on Machine Learning Position Paper Track},
+year={2026},
+url={https://openreview.net/forum?id=TE3ceHd4YU},
+note={Spotlight}
+}
+      </pre>
+    </section>
+
+    <!-- Institution Logos -->
+    <section style="margin-top:28px;">
+      <div style="display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;margin:0 auto;max-width:1000px;padding:24px;background:rgb(231, 231, 231);border-radius:12px">
+        <img src="images/affiliations/ciol.png" alt="CIOL Logo" style="height:64px;width:auto;object-fit:contain;filter:brightness(0.9)">
+        <img src="images/affiliations/sust.png" alt="SUST Logo" style="height:64px;width:auto;object-fit:contain;filter:brightness(0.9)">
+        <img src="images/affiliations/iub.png" alt="Independent University Bangladesh Logo" style="height:64px;width:auto;object-fit:contain;filter:brightness(0.9)">
+        <img src="images/affiliations/hanyang.png" alt="Hanyang University Logo" style="height:64px;width:auto;object-fit:contain;filter:brightness(0.9)">
+      <img src="images/affiliations/dilab.png" alt="DILAB Logo" style="height:64px;width:auto;object-fit:contain;filter:brightness(0.9)">
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href === '#') return;
+        e.preventDefault();
+        const id = href.slice(1);
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+  </script>
+  <script>
+    // Click-to-zoom for images with data-zoomable — inlines SVGs for reliable rendering
+    (function(){
+      const zoomables = document.querySelectorAll('img[data-zoomable]');
+      if(!zoomables.length) return;
+
+      const backdrop = document.createElement('div');
+      backdrop.className = 'zoom-backdrop';
+      backdrop.setAttribute('aria-hidden','true');
+      document.body.appendChild(backdrop);
+
+      async function openZoom(src, alt){
+        backdrop.innerHTML = '';
+        const wrapper = document.createElement('div');
+        wrapper.className = 'zoomed-img';
+
+        if(src && src.toLowerCase().endsWith('.svg')){
+          try{
+            const res = await fetch(src, {cache: 'no-store'});
+            if(res.ok){
+              const text = await res.text();
+              wrapper.innerHTML = text;
+              const svg = wrapper.querySelector('svg');
+              if(svg){
+                svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+                svg.style.maxHeight = '80vh';
+                svg.style.maxWidth = '95vw';
+                svg.style.display = 'block';
+              } else {
+                const img = document.createElement('img'); img.src = src; img.alt = alt||''; wrapper.appendChild(img);
+              }
+            } else {
+              const img = document.createElement('img'); img.src = src; img.alt = alt||''; wrapper.appendChild(img);
+            }
+          }catch(err){
+            const img = document.createElement('img'); img.src = src; img.alt = alt||''; wrapper.appendChild(img);
+          }
+        } else {
+          const img = document.createElement('img'); img.src = src; img.alt = alt||''; wrapper.appendChild(img);
+        }
+
+        backdrop.appendChild(wrapper);
+        backdrop.classList.add('open');
+        wrapper.tabIndex = -1;
+        wrapper.focus();
+        backdrop.addEventListener('click', backdropClose);
+        document.addEventListener('keydown', escClose);
+      }
+
+      function backdropClose(e){ if(e.target === backdrop) closeZoom(); }
+      function escClose(e){ if(e.key === 'Escape') closeZoom(); }
+      function closeZoom(){
+        backdrop.classList.remove('open');
+        backdrop.removeEventListener('click', backdropClose);
+        document.removeEventListener('keydown', escClose);
+        backdrop.innerHTML = '';
+      }
+
+      zoomables.forEach(img=>{
+        img.addEventListener('click', ()=> openZoom(img.src, img.alt));
+        img.addEventListener('keypress', (e)=>{ if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openZoom(img.src, img.alt); }});
+      });
+    })();
+  </script>
+</body>
+</html>

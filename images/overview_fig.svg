@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" font-family="Inter, ui-sans-serif, system-ui, Arial">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e1a30"/>
+      <stop offset="1" stop-color="#0a1326"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrowup" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <!-- TOP ROW: fragmented regimes -->
+  <text x="550" y="34" text-anchor="middle" fill="#94a3b8" font-size="15" font-weight="700" letter-spacing="2">FRAGMENTED REGULATORY LANDSCAPE</text>
+
+  <!-- four regime cards -->
+  <g>
+    <rect x="40" y="56" width="230" height="92" rx="12" fill="url(#panel)" stroke="rgba(59,130,246,0.35)" stroke-width="1.5"/>
+    <text x="60" y="86" fill="#e6eef8" font-size="20" font-weight="800">European Union</text>
+    <text x="60" y="110" fill="#3b82f6" font-size="12" font-weight="700" letter-spacing="1">BINDING · RISK-TIERED</text>
+    <text x="60" y="132" fill="#94a3b8" font-size="12.5">EU AI Act: four risk tiers,</text>
+  </g>
+  <g>
+    <rect x="290" y="56" width="230" height="92" rx="12" fill="url(#panel)" stroke="rgba(59,130,246,0.35)" stroke-width="1.5"/>
+    <text x="310" y="86" fill="#e6eef8" font-size="20" font-weight="800">China</text>
+    <text x="310" y="110" fill="#3b82f6" font-size="12" font-weight="700" letter-spacing="1">REGISTRATION · SECURITY</text>
+    <text x="310" y="132" fill="#94a3b8" font-size="12.5">Algorithm filing, security review.</text>
+  </g>
+  <g>
+    <rect x="580" y="56" width="230" height="92" rx="12" fill="url(#panel)" stroke="rgba(59,130,246,0.35)" stroke-width="1.5"/>
+    <text x="600" y="86" fill="#e6eef8" font-size="20" font-weight="800">United States</text>
+    <text x="600" y="110" fill="#3b82f6" font-size="12" font-weight="700" letter-spacing="1">SECTORAL · VOLUNTARY</text>
+    <text x="600" y="132" fill="#94a3b8" font-size="12.5">NIST AI RMF, no federal statute.</text>
+  </g>
+  <g>
+    <rect x="830" y="56" width="230" height="92" rx="12" fill="url(#panel)" stroke="rgba(59,130,246,0.35)" stroke-width="1.5"/>
+    <text x="850" y="86" fill="#e6eef8" font-size="20" font-weight="800">ASEAN</text>
+    <text x="850" y="110" fill="#3b82f6" font-size="12" font-weight="700" letter-spacing="1">NON-BINDING · REGIONAL</text>
+    <text x="850" y="132" fill="#94a3b8" font-size="12.5">GenAI principles, no enforcement.</text>
+  </g>
+
+  <!-- arrows down to manifest layer -->
+  <line x1="155" y1="148" x2="155" y2="214" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="405" y1="148" x2="405" y2="214" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="695" y1="148" x2="695" y2="214" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="945" y1="148" x2="945" y2="214" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- MIDDLE: shared interoperability layer -->
+  <rect x="40" y="224" width="1020" height="148" rx="16" fill="rgba(124,58,237,0.07)" stroke="url(#accent)" stroke-width="2"/>
+  <text x="550" y="256" text-anchor="middle" fill="#e6eef8" font-size="19" font-weight="800">Machine-Readable AI Risk Manifest</text>
+  <text x="550" y="278" text-anchor="middle" fill="#94a3b8" font-size="13">A modular, versioned "nutrition label" — standardizes how risk evidence is expressed, not legal thresholds.</text>
+
+  <!-- three dimension chips -->
+  <g>
+    <rect x="120" y="298" width="250" height="58" rx="10" fill="url(#panel)" stroke="rgba(255,255,255,0.08)"/>
+    <text x="245" y="322" text-anchor="middle" fill="#3b82f6" font-size="12" font-weight="700" letter-spacing="1">FAIRNESS</text>
+    <text x="245" y="342" text-anchor="middle" fill="#cfe0fb" font-size="13">Bias metrics + mitigation</text>
+  </g>
+  <g>
+    <rect x="425" y="298" width="250" height="58" rx="10" fill="url(#panel)" stroke="rgba(255,255,255,0.08)"/>
+    <text x="550" y="322" text-anchor="middle" fill="#3b82f6" font-size="12" font-weight="700" letter-spacing="1">ENERGY</text>
+    <text x="550" y="342" text-anchor="middle" fill="#cfe0fb" font-size="13">Measured w/ hardware context</text>
+  </g>
+  <g>
+    <rect x="730" y="298" width="250" height="58" rx="10" fill="url(#panel)" stroke="rgba(255,255,255,0.08)"/>
+    <text x="855" y="322" text-anchor="middle" fill="#3b82f6" font-size="12" font-weight="700" letter-spacing="1">DATA PROVENANCE</text>
+    <text x="855" y="342" text-anchor="middle" fill="#cfe0fb" font-size="13">Hashed lineage + audit hooks</text>
+  </g>
+
+  <!-- arrows down to outcomes -->
+  <line x1="550" y1="372" x2="550" y2="430" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrowup)"/>
+
+  <!-- BOTTOM: outcomes -->
+  <text x="550" y="408" text-anchor="middle" fill="#94a3b8" font-size="15" font-weight="700" letter-spacing="2">INTEROPERABLE CONFORMANCE</text>
+
+  <g>
+    <rect x="90" y="440" width="280" height="86" rx="12" fill="url(#panel)" stroke="rgba(59,130,246,0.25)"/>
+    <text x="230" y="470" text-anchor="middle" fill="#e6eef8" font-size="15" font-weight="800">Comply once,</text>
+    <text x="230" y="492" text-anchor="middle" fill="#e6eef8" font-size="15" font-weight="800">reuse everywhere</text>
+    <text x="230" y="513" text-anchor="middle" fill="#94a3b8" font-size="12">Lower cost for SMEs</text>
+  </g>
+  <g>
+    <rect x="410" y="440" width="280" height="86" rx="12" fill="url(#panel)" stroke="rgba(59,130,246,0.25)"/>
+    <text x="550" y="470" text-anchor="middle" fill="#e6eef8" font-size="15" font-weight="800">Cryptographically</text>
+    <text x="550" y="492" text-anchor="middle" fill="#e6eef8" font-size="15" font-weight="800">verifiable</text>
+    <text x="550" y="513" text-anchor="middle" fill="#94a3b8" font-size="12">Integrity + third-party attestation</text>
+  </g>
+  <g>
+    <rect x="730" y="440" width="280" height="86" rx="12" fill="url(#panel)" stroke="rgba(59,130,246,0.25)"/>
+    <text x="870" y="470" text-anchor="middle" fill="#e6eef8" font-size="15" font-weight="800">National autonomy</text>
+    <text x="870" y="492" text-anchor="middle" fill="#e6eef8" font-size="15" font-weight="800">preserved</text>
+    <text x="870" y="513" text-anchor="middle" fill="#94a3b8" font-size="12">Jurisdictions keep enforcement</text>
+  </g>
+</svg>
